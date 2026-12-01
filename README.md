@@ -53,7 +53,7 @@ Add a hosted reference judge with `--judge anthropic/claude-opus-5-5` (needs `AN
 
 Each judge ran twice. Claude Opus 5.5's runs and the first `gpt-oss:20b` run are from Nov 23, 2026. The second `gpt-oss:20b` run and both `gemma3:4b` runs are from Nov 30. Opik recorded the same digest for both `gpt-oss:20b` runs. In the lock file, each `date` is when the run behind its score was made. (`--pin` normally saves the date you pin the model.) These runs were made before the kit saved what each run tested, so it won't reuse their files.
 
-The raw verdicts, reasons, token counts and timings for all six runs are in [`results/`](results/), one file per judge and run, in the format `check_judge.py` writes under `raw/`. New runs go to the git-ignored `runs/` folder.
+The raw verdicts, reasons, token counts and timings for all six runs are in [`results/`](results/), one file per judge and run. They don't have the `tested` record that `check_judge.py` now saves with each run, so you can read them but can't resume from them. New runs go to the git-ignored `runs/` folder.
 
 | Judge | Agrees with experts, run 1 | Run 2 | 95% interval, run 1 | Kappa, run 1 | Same verdict in both runs |
 |---|---|---|---|---|---|
@@ -126,7 +126,7 @@ The project must already exist. Each run of the script creates another rule, so 
 
 ## Gotchas
 
-- **Ollama's context window.** [The default depends on your graphics memory](https://docs.ollama.com/context-length) (4,096 tokens on this laptop), and it can be smaller than a long judge prompt plus a reasoning model's thinking. Start Ollama with `OLLAMA_CONTEXT_LENGTH=8192`, and check its log for `truncated = 1`.
+- **Ollama's context window.** [The default depends on your graphics memory](https://docs.ollama.com/context-length) (4,096 tokens on this laptop), and it can be smaller than a long judge prompt plus a reasoning model's thinking. Start Ollama with `OLLAMA_CONTEXT_LENGTH=8192`, and check its log for `truncating input prompt` or `truncated = 1`.
 - **Not every Ollama model takes structured output.** Opik's built-in metrics ask for JSON on every call. `gemma4:e4b` on Ollama 0.40.16 refused with `structured output is unavailable`. On Nov 30, `gpt-oss:20b` and `gemma3:4b` each worked in one small test of `Hallucination`, `AnswerRelevance` and `LLMJudge`. The pairwise judge here reads `[[A]]` or `[[B]]` from plain text, so it works either way.
 - **Older Ollama can't pull current models.** Ollama 0.14.3 got `412: requires a newer version of Ollama` on both models here; 0.40.16 worked.
 - **Ollama cloud models are refused.** They run on another computer, so the local digest can't show whether they've changed. The check looks for models Ollama marks as remote, cloud tags (`cloud`, or ending in `-cloud`) and an `ollama.com` address.
