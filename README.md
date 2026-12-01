@@ -53,6 +53,8 @@ Add a hosted reference judge with `--judge anthropic/claude-opus-5-5` (needs `AN
 
 Each judge ran twice. Claude Opus 5.5's runs and the first `gpt-oss:20b` run are from Nov 23, 2026. The second `gpt-oss:20b` run and both `gemma3:4b` runs are from Nov 30. Opik recorded the same digest for both `gpt-oss:20b` runs. In the lock file, each `date` is when the run behind its score was made. (`--pin` normally saves the date you pin the model.) These runs were made before the kit saved what each run tested, so it won't reuse their files.
 
+The raw verdicts, reasons, token counts and timings for all six runs are in [`results/`](results/), one file per judge and run, in the format `check_judge.py` writes under `raw/`. New runs go to the git-ignored `runs/` folder.
+
 | Judge | Agrees with experts, run 1 | Run 2 | 95% interval, run 1 | Kappa, run 1 | Same verdict in both runs |
 |---|---|---|---|---|---|
 | Claude Opus 5.5 | 133/160 (83%) | 136/160 (85%) | 77-88% | 0.66 | 155/160 |
