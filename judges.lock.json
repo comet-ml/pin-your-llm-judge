@@ -1,0 +1,28 @@
+{
+  "judges": {
+    "ollama_chat/gemma3:4b": {
+      "checked": {
+        "agreement": 0.719,
+        "data": "data/mt_bench_human_160.jsonl",
+        "date": "2026-11-30",
+        "kappa": 0.441,
+        "n": 160
+      },
+      "digest": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "parameter_size": "3.9B",
+      "quantization": "Q4_K_M"
+    },
+    "ollama_chat/gpt-oss:20b": {
+      "checked": {
+        "agreement": 0.831,
+        "data": "data/mt_bench_human_160.jsonl",
+        "date": "2026-11-23",
+        "kappa": 0.664,
+        "n": 160
+      },
+      "digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+      "parameter_size": "20.9B",
+      "quantization": "MXFP4"
+    }
+  }
+}

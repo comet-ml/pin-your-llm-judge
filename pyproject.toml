@@ -1,0 +1,26 @@
+[project]
+name = "pin-your-llm-judge"
+version = "0.1.0"
+description = "Pin your LLM-as-a-judge to an open-weight model you run yourself, check it against human labels, and check any replacement judge before you switch. Runs on Ollama and Opik."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "litellm==1.105.7",
+    "opik==2.2.155",
+    "python-dotenv>=1.2.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/comet-ml/pin-your-llm-judge"
+Issues = "https://github.com/comet-ml/pin-your-llm-judge/issues"
+Opik = "https://github.com/comet-ml/opik"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
